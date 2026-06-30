@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wayne Integrated Technologies — Aluminum Metalcraft Since 1966</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EBECEE;
+    --panel:#E1E3E6;
+    --panel-dark:#15181C;
+    --ink:#101317;
+    --steel:#5E666D;
+    --steel-2:#878F96;
+    --line:#C5C9CE;
+    --line-strong:#9AA0A6;
+    --accent:#D24420;
+    --accent-ink:#A8330F;
+    --white:#F6F7F8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  a{color:inherit;}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line-strong);
+    background:var(--paper);
+    position:sticky;top:0;z-index:50;
+  }
+  .topbar .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:62px;
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;}
+  .brand .name{font-family:'Archivo';font-weight:900;font-size:21px;letter-spacing:.06em;}
+  .brand .tag{font-family:'IBM Plex Mono';font-size:10.5px;color:var(--steel);letter-spacing:.12em;text-transform:uppercase;}
+  .nav{display:flex;gap:26px;align-items:center;}
+  .nav a{font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);text-decoration:none;transition:color .15s;}
+  .nav a:hover{color:var(--ink);}
+  .nav .quote{
+    color:var(--accent);border:1px solid var(--accent);
+    padding:8px 14px;border-radius:1px;
+  }
+  .nav .quote:hover{background:var(--accent);color:var(--white);}
+  @media(max-width:760px){.nav a:not(.quote){display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:78px 0 64px;
+    background:
+      linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px,
+      linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 100%;
+    background-color:var(--paper);
+    border-bottom:1px solid var(--line-strong);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 70% 0%,transparent 40%,var(--paper) 100%);
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .eyebrow{
+    font-family:'IBM Plex Mono';font-size:11.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent-ink);
+    display:flex;align-items:center;gap:12px;margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:42px;height:1px;background:var(--accent);}
+  h1{
+    font-family:'Archivo';font-weight:900;
+    font-size:clamp(40px,7vw,86px);
+    line-height:.96;letter-spacing:-.02em;
+    max-width:14ch;
+  }
+  h1 .lite{color:var(--steel-2);font-weight:600;}
+  .hero-sub{
+    margin-top:28px;max-width:52ch;font-size:17px;color:var(--steel);
+  }
+  .hero-sub b{color:var(--ink);font-weight:600;}
+  .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .btn{
+    font-family:'IBM Plex Mono';font-size:12.5px;letter-spacing:.06em;
+    text-transform:uppercase;text-decoration:none;
+    padding:14px 22px;border-radius:1px;transition:.18s;display:inline-flex;align-items:center;gap:9px;
+  }
+  .btn-primary{background:var(--accent);color:var(--white);}
+  .btn-primary:hover{background:var(--accent-ink);}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* dimension callout */
+  .dimline{
+    margin-top:60px;display:flex;align-items:flex-end;gap:0;
+    font-family:'IBM Plex Mono';font-size:11px;color:var(--steel);
+    letter-spacing:.08em;
+  }
+  .dimseg{flex:1;position:relative;padding-bottom:22px;text-align:center;}
+  .dimseg::before{
+    content:"";position:absolute;left:0;right:0;bottom:14px;height:1px;background:var(--line-strong);
+  }
+  .dimseg::after{
+    content:"";position:absolute;bottom:8px;width:1px;height:13px;background:var(--line-strong);left:0;
+  }
+  .dimseg:last-child .tick-r{content:"";position:absolute;bottom:8px;width:1px;height:13px;background:var(--line-strong);right:0;}
+  .dimseg .val{display:block;color:var(--ink);font-weight:600;font-size:13px;margin-bottom:3px;}
+  .dimseg .tick-r{position:absolute;bottom:8px;width:1px;height:13px;background:var(--line-strong);right:0;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:84px 0;}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:46px;flex-wrap:wrap;}
+  .sec-idx{font-family:'IBM Plex Mono';font-size:12px;color:var(--accent);letter-spacing:.1em;}
+  .sec-title{font-family:'Archivo';font-weight:800;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.01em;}
+  .sec-note{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--steel);letter-spacing:.06em;margin-left:auto;text-transform:uppercase;}
+
+  /* ---------- CAPABILITIES (parts list) ---------- */
+  .caps{border-top:1px solid var(--line-strong);}
+  .cap{
+    border-bottom:1px solid var(--line);
+    display:grid;grid-template-columns:90px 1fr 1.4fr;gap:24px;
+    padding:26px 4px;align-items:start;transition:background .15s;
+  }
+  .cap:hover{background:var(--panel);}
+  .cap .pn{font-family:'IBM Plex Mono';font-size:12px;color:var(--accent);padding-top:4px;letter-spacing:.04em;}
+  .cap .cn{font-family:'Archivo';font-weight:700;font-size:21px;letter-spacing:-.01em;}
+  .cap .cd{color:var(--steel);font-size:14.5px;max-width:48ch;}
+  @media(max-width:720px){
+    .cap{grid-template-columns:64px 1fr;}
+    .cap .cd{grid-column:1/-1;padding-left:0;}
+  }
+
+  /* ---------- CERTS ---------- */
+  .certs{background:var(--panel-dark);color:var(--white);}
+  .certs .sec-title{color:var(--white);}
+  .certs .sec-note{color:var(--steel-2);}
+  .cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);}
+  .cert{background:var(--panel-dark);padding:32px 26px;}
+  .cert .ck{font-family:'IBM Plex Mono';font-size:11px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;}
+  .cert .cv{font-family:'Archivo';font-weight:800;font-size:23px;margin-top:14px;line-height:1.1;}
+  .cert .cs{font-size:13px;color:var(--steel-2);margin-top:8px;}
+  @media(max-width:820px){.cert-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:440px){.cert-grid{grid-template-columns:1fr;}}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line-strong);}
+  .stat{padding:38px 30px;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Archivo';font-weight:900;font-size:clamp(38px,5vw,58px);letter-spacing:-.02em;line-height:1;}
+  .stat .num .u{font-size:.4em;color:var(--accent);vertical-align:super;margin-left:4px;}
+  .stat .lab{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--steel);letter-spacing:.06em;text-transform:uppercase;margin-top:14px;}
+  @media(max-width:720px){.stats{grid-template-columns:1fr;}.stat{border-right:none;border-bottom:1px solid var(--line);}.stat:last-child{border-bottom:none;}}
+
+  .industries{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;}
+  .ind{font-family:'IBM Plex Mono';font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line-strong);padding:9px 15px;color:var(--steel);border-radius:1px;}
+
+  /* ---------- CONTACT / TITLEBLOCK ---------- */
+  .contact{padding-bottom:0;}
+  .titleblock{border:1.5px solid var(--ink);}
+  .tb-row{display:grid;grid-template-columns:1.4fr 1fr;border-bottom:1px solid var(--ink);}
+  .tb-row:last-child{border-bottom:none;}
+  .tb-cell{padding:24px 26px;border-right:1px solid var(--ink);}
+  .tb-cell:last-child{border-right:none;}
+  .tb-k{font-family:'IBM Plex Mono';font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);}
+  .tb-v{font-family:'Archivo';font-weight:700;font-size:18px;margin-top:8px;word-break:break-word;}
+  .tb-v a{text-decoration:none;border-bottom:1px solid var(--accent);}
+  .tb-v a:hover{color:var(--accent);}
+  .tb-big{grid-template-columns:1fr;}
+  .tb-big .tb-cell{padding:34px 26px;}
+  .tb-big .tb-v{font-size:clamp(22px,3vw,30px);}
+  .tb-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;}
+  @media(max-width:620px){.tb-row{grid-template-columns:1fr;}.tb-cell{border-right:none;border-bottom:1px solid var(--ink);}.tb-cell:last-child{border-bottom:none;}}
+
+  /* ---------- FOOTER ---------- */
+  footer{margin-top:84px;border-top:1px solid var(--line-strong);padding:30px 0;}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+  footer .mono{font-size:11px;color:var(--steel);letter-spacing:.06em;}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .rv.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="name">WAYNE</span>
+      <span class="tag">Integrated Technologies</span>
+    </div>
+    <nav class="nav">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#certs">Certifications</a>
+      <a href="#facility">Facility</a>
+      <a href="#contact" class="quote">Request a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Custom Aluminum Fabrication · Edgewood, NY</div>
+    <h1>Aluminum metalcraft, <span class="lite">engineered to spec.</span></h1>
+    <p class="hero-sub">Since 1966, Wayne has machined, brazed, and fabricated rugged aluminum
+      enclosures for the <b>military, aerospace, electronics, and medical</b> industries —
+      built from your drawings, held to Mil-Spec tolerances, delivered on time.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Request a Quote →</a>
+      <a href="#capabilities" class="btn btn-ghost">View Capabilities</a>
+    </div>
+
+    <div class="dimline" aria-hidden="true">
+      <div class="dimseg"><span class="val">1966</span>Established</div>
+      <div class="dimseg"><span class="val">AS9100</span>Certified</div>
+      <div class="dimseg"><span class="val">24 / 7</span>Spindle runtime</div>
+      <div class="dimseg"><span class="val">6061-T6</span>Aluminum<span class="tick-r"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-idx">01</span>
+      <span class="sec-title">Capabilities</span>
+      <span class="sec-note">Design → Delivery, in-house</span>
+    </div>
+    <div class="caps">
+      <div class="cap rv">
+        <div class="pn mono">WTC&#8209;100</div>
+        <div class="cn">Cases &amp; Enclosures</div>
+        <div class="cd">Rugged, lightweight, cost-competitive cases that house electronic instruments
+          and protect valuable equipment in the field. Your unique requirements designed in from the start.</div>
+      </div>
+      <div class="cap rv">
+        <div class="pn mono">WTC&#8209;200</div>
+        <div class="cn">Aluminum Dip Brazing</div>
+        <div class="cd">Precision dip-brazed chassis, Mil-Spec or commercial, for the military, electronics,
+          medical, and aerospace industries. Your drawings define the product; we get it done.</div>
+      </div>
+      <div class="cap rv">
+        <div class="pn mono">WTC&#8209;300</div>
+        <div class="cn">CNC Machining</div>
+        <div class="cd">3-axis CNC machining on a robotic, two-cell, sixteen-pallet flexible manufacturing
+          system running 24/7 spindle time — rapid prototype through scheduled production.</div>
+      </div>
+      <div class="cap rv">
+        <div class="pn mono">WTC&#8209;400</div>
+        <div class="cn">Sheet Metal Fabrication</div>
+        <div class="cd">Complete precision sheet-metal fabrication and mechanical assembly, experienced
+          across all aspects of Mil-Spec built-to-print work.</div>
+      </div>
+      <div class="cap rv">
+        <div class="pn mono">WTC&#8209;500</div>
+        <div class="cn">Shock &amp; Vibration Isolation Trays</div>
+        <div class="cd">Engineered isolation trays that protect sensitive electronics from shock and
+          vibration in demanding industrial and military environments.</div>
+      </div>
+      <div class="cap rv">
+        <div class="pn mono">WTC&#8209;600</div>
+        <div class="cn">New Product Development</div>
+        <div class="cd">Bring your new product to life from sketches, blueprints, CAD, or solid models.
+          If it's made from aluminum, Wayne can build it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" class="certs">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-idx">02</span>
+      <span class="sec-title">Certifications &amp; Standing</span>
+      <span class="sec-note">Audited &amp; current</span>
+    </div>
+    <div class="cert-grid rv">
+      <div class="cert">
+        <div class="ck">Quality System</div>
+        <div class="cv">AS9100:2016</div>
+        <div class="cs">Aerospace quality management standard</div>
+      </div>
+      <div class="cert">
+        <div class="ck">Quality System</div>
+        <div class="cv">ISO 9001:2015</div>
+        <div class="cs">Internationally recognized QMS</div>
+      </div>
+      <div class="cert">
+        <div class="ck">Business Status</div>
+        <div class="cv">Woman-Owned Small Business</div>
+        <div class="cs">Owned &amp; operated</div>
+      </div>
+      <div class="cert">
+        <div class="ck">Track Record</div>
+        <div class="cv">Est. 1966</div>
+        <div class="cs">Nearly 60 years of metalcraft</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITY / STATS -->
+<section id="facility">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-idx">03</span>
+      <span class="sec-title">The Facility</span>
+      <span class="sec-note">160 Rodeo Dr, Edgewood NY</span>
+    </div>
+    <div class="stats rv">
+      <div class="stat">
+        <div class="num">24/7<span class="u">FMS</span></div>
+        <div class="lab">Continuous spindle runtime</div>
+      </div>
+      <div class="stat">
+        <div class="num">16<span class="u">PALLET</span></div>
+        <div class="lab">Two-cell flexible manufacturing system</div>
+      </div>
+      <div class="stat">
+        <div class="num">4<span class="u">SECTORS</span></div>
+        <div class="lab">Military · Aerospace · Medical · Electronics</div>
+      </div>
+    </div>
+    <div class="industries rv">
+      <span class="ind">Mil-Spec Built-to-Print</span>
+      <span class="ind">Rapid Prototype</span>
+      <span class="ind">Scheduled Production</span>
+      <span class="ind">Turnkey Assembly</span>
+      <span class="ind">CAD / Solid Models</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="sec-idx">04</span>
+      <span class="sec-title">Request a Quote</span>
+      <span class="sec-note">Send drawings · We'll respond</span>
+    </div>
+    <div class="titleblock rv">
+      <div class="tb-row tb-big">
+        <div class="tb-cell">
+          <div class="tb-k">Send us your requirement</div>
+          <div class="tb-v">Drawings, blueprints, CAD or solid models — we'll review and quote your aluminum fabrication.</div>
+          <div class="tb-cta">
+            <a href="mailto:sales@GoWayne.com?subject=RFQ%20—%20Aluminum%20Fabrication" class="btn btn-primary">Email an RFQ →</a>
+            <a href="tel:+16312420213" class="btn btn-ghost">Call 631-242-0213</a>
+          </div>
+        </div>
+      </div>
+      <div class="tb-row">
+        <div class="tb-cell">
+          <div class="tb-k">Address</div>
+          <div class="tb-v">160 Rodeo Drive<br>Edgewood, NY 11717-8317</div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-k">Email</div>
+          <div class="tb-v"><a href="mailto:sales@GoWayne.com">sales@GoWayne.com</a></div>
+        </div>
+      </div>
+      <div class="tb-row">
+        <div class="tb-cell">
+          <div class="tb-k">Telephone</div>
+          <div class="tb-v"><a href="tel:+16312420213">631-242-0213</a></div>
+        </div>
+        <div class="tb-cell">
+          <div class="tb-k">Fax</div>
+          <div class="tb-v">631-242-3278</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">WAYNE INTEGRATED TECHNOLOGIES CORP · AS9100:2016 + ISO 9001:2015 · EST. 1966</span>
+    <span class="mono">160 RODEO DR, EDGEWOOD NY · 631-242-0213</span>
+  </div>
+</footer>
+
+<script>
+  const obs=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
